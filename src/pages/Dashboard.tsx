@@ -23,40 +23,39 @@ export const Dashboard: React.FC = () => {
   }, [nodesLength, generateCity]);
 
   return (
-    <div className="min-h-screen w-screen bg-dark-900 text-white overflow-x-hidden">
-      <div className="mx-auto max-w-[1680px] min-h-screen grid grid-rows-[auto_auto_1fr] gap-4 px-4 py-4 lg:px-6">
+    <div className="h-screen w-screen bg-dark-900 text-white overflow-hidden flex flex-col">
+      <div className="flex-none px-4 py-4 lg:px-6">
         <TopNavigation />
+      </div>
 
-        {/* Top 3-column section: left, map, right */}
-        <div className="w-full">
-          <main className="grid grid-cols-[320px_1fr_320px] gap-6">
-            <aside className="min-h-[650px] h-auto overflow-hidden rounded-3xl border border-dark-700 bg-dark-800 p-4">
-              <div className="h-full overflow-y-auto">
-                <CityAnalyticsPanel />
-              </div>
-            </aside>
-
-            <section className="min-h-[650px] h-[70vh] overflow-hidden rounded-3xl border border-dark-700 bg-dark-900 p-2">
-              <CityMap />
-            </section>
-
-            <aside className="min-h-[650px] h-auto overflow-hidden rounded-3xl border border-dark-700 bg-dark-800 p-4">
-              <div className="h-full overflow-y-auto">
-                <AlgorithmStatusPanel />
-                <div className="mt-4">
-                  <EventLog />
-                </div>
-              </div>
-            </aside>
-          </main>
-        </div>
-
-        {/* Charts row full width below top section */}
-        <div className="w-full">
-          <div className="rounded-3xl border border-dark-700 bg-dark-800 p-4">
-            <ChartsPanel />
+      <div className="flex-1 flex gap-4 px-4 pb-4 lg:px-6 min-h-0 overflow-hidden">
+        {/* Left Sidebar */}
+        <aside className="w-[320px] flex flex-col gap-4 overflow-hidden shrink-0">
+          <div className="flex-1 rounded-3xl border border-dark-700 bg-dark-800 overflow-hidden">
+            <CityAnalyticsPanel />
           </div>
-        </div>
+        </aside>
+
+        {/* Main Content Area: Map and Charts */}
+        <main className="flex-1 flex flex-col gap-4 min-w-0 overflow-hidden">
+          <section className="flex-1 rounded-3xl border border-dark-700 bg-dark-900 p-2 relative overflow-hidden">
+            <CityMap />
+          </section>
+
+          <section className="h-[280px] rounded-3xl border border-dark-700 bg-dark-800 p-4 shrink-0 overflow-hidden">
+            <ChartsPanel />
+          </section>
+        </main>
+
+        {/* Right Sidebar */}
+        <aside className="w-[320px] flex flex-col gap-4 overflow-hidden shrink-0">
+          <div className="flex-1 flex flex-col rounded-3xl border border-dark-700 bg-dark-800 p-4 overflow-hidden">
+            <AlgorithmStatusPanel />
+            <div className="mt-4 flex-1 min-h-0">
+              <EventLog />
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   );
