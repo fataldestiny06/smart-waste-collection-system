@@ -8,9 +8,9 @@ export default {
     extend: {
       colors: {
         dark: {
-          900: '#0f172a', // Deep gray background
-          800: '#1e293b', // Panels
-          700: '#334155', // Borders/dividers
+          900: '#000000', // Pure black background
+          800: '#111111', // Panels
+          700: '#222222', // Borders/dividers
         },
         accent: {
           blue: '#38bdf8', // Neon blue analytics

@@ -65,13 +65,13 @@ export const useSimulationLoop = () => {
     }
 
     useSimulationStore.setState(prev => {
-      let metricsUpdated = { ...prev.metrics };
-      let newNodes = [...prev.nodes];
+      const metricsUpdated = { ...prev.metrics };
+      const newNodes = [...prev.nodes];
 
       const newTrucks = prev.trucks.map(truck => {
         if (truck.status === 'IDLE') return truck;
 
-        let updatedTruck = { ...truck };
+        const updatedTruck = { ...truck };
 
         if (updatedTruck.status === 'EN_ROUTE' && updatedTruck.targetNode === null) {
           if (updatedTruck.route.length > 0) {

@@ -2,17 +2,31 @@ import React, { useMemo } from 'react';
 import { useSimulationStore } from '../store';
 import { Activity, AlertTriangle, Truck, Fuel, TrendingUp } from 'lucide-react';
 import { PriorityTable } from './PriorityTable';
+import { motion } from 'framer-motion';
 
-const StatCard: React.FC<{ title: string; value: string | number; icon: React.ReactNode; color: string }> = ({ title, value, icon, color }) => (
-  <div className="bg-dark-900 border border-dark-700 rounded-3xl p-4 flex items-center gap-4">
+const StatCard: React.FC<{ title: string; value: string | number; icon: React.ReactNode; color: string; index: number }> = ({ title, value, icon, color, index }) => (
+  <motion.div
+    initial={{ opacity: 0, x: -20 }}
+    animate={{ opacity: 1, x: 0 }}
+    transition={{ duration: 0.3, delay: index * 0.05 }}
+    whileHover={{ scale: 1.02 }}
+    className="bg-dark-900 border border-dark-700 rounded-3xl p-4 flex items-center gap-4 cursor-default"
+  >
     <div className={`p-3 rounded-2xl ${color} bg-opacity-10`}>
       {icon}
     </div>
     <div>
       <p className="text-sm text-gray-400 font-medium">{title}</p>
-      <p className="text-2xl font-bold text-white">{value}</p>
+      <motion.p
+        key={value}
+        initial={{ opacity: 0.5, y: -5 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="text-2xl font-bold text-white"
+      >
+        {value}
+      </motion.p>
     </div>
-  </div>
+  </motion.div>
 );
 
 const CityAnalyticsPanelComponent: React.FC = () => {
@@ -36,12 +50,12 @@ const CityAnalyticsPanelComponent: React.FC = () => {
         </h2>
       </div>
 
-      <div className="space-y-4 overflow-y-auto pr-1">
-        {stats.map(stat => (
-          <StatCard key={stat.title} title={stat.title} value={stat.value} icon={stat.icon} color={stat.color} />
+      <div className="space-y-4 overflow-y-auto pr-1 pb-4">
+        {stats.map((stat, index) => (
+          <StatCard key={stat.title} title={stat.title} value={stat.value} icon={stat.icon} color={stat.color} index={index} />
         ))}
 
-        <div className="pt-4">
+        <div className="pt-4 pb-4">
           <PriorityTable />
         </div>
       </div>
